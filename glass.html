@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-sound="glass">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8ea5b9">
+<title>Glass radial menu</title>
+<meta name="description" content="A glass radial menu you can feel and hear: press, drag to a tool, keep going for its actions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27none%27 stroke=%27%2386c4ee%27 stroke-width=%277%27/%3E%3C/svg%3E">
+<style>
+  :root{
+    --font:"Geist","Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{
+    display:grid;grid-template-columns:100%;place-items:center;font-family:var(--font);color:#fff;background:#8ea5b9;
+    -webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;
+  }
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .stage{width:560px;height:604px;position:relative;flex:none;zoom:var(--fit,1)}
+  /* holds the icons and lettering; the shader reads it as a texture */
+  #c{position:absolute;left:20px;top:16px;width:520px;height:520px;touch-action:none;display:block;opacity:0}
+  #trigger{
+    position:absolute;left:280px;top:276px;width:182px;height:56px;transform:translate(-50%,-50%);
+    border:0;background:none;border-radius:28px;cursor:pointer;touch-action:none;outline:none;
+    -webkit-tap-highlight-color:transparent;color:transparent;font-size:1px;
+  }
+  #status{
+    position:absolute;left:0;right:0;bottom:32px;margin:auto;max-width:calc(100vw / var(--fit,1) - 40px);text-align:center;text-wrap:balance;
+    font-size:max(15px,calc(13px / var(--fit,1)));line-height:1.467;       /* readable when the dial is scaled down */
+    font-family:Outfit,var(--font);letter-spacing:.01em;color:rgb(44 66 88 / .92);
+  }
+  /* version and sound, out of the dial's way */
+  .bar{position:fixed;top:max(16px,env(safe-area-inset-top));height:44px;border:0;border-radius:22px;font:500 14px/1 var(--font);-webkit-tap-highlight-color:transparent}
+  .skins{left:max(16px,env(safe-area-inset-left));display:flex;padding:4px}
+  .skins a{display:grid;place-items:center;padding:0 16px;border-radius:18px;color:inherit;text-decoration:none}
+  #sound{right:max(16px,env(safe-area-inset-right));min-width:44px;padding:0 11px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+  #sound svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+  #sound .cone{fill:currentColor;stroke:none}
+  #sound span,#sound[aria-pressed=true] .cross,#sound[aria-pressed=false] .wave{display:none}
+  #sound.waiting span{display:inline;padding-left:5px}
+  .film .bar{display:none}
+  .bar{color:#fff;font-family:Outfit,var(--font);font-weight:400;background:rgb(38 58 79 / .3);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .24),0 6px 20px rgb(20 36 52 / .16)}
+  .skins a[aria-current]{background:rgb(255 255 255 / .24)}
+  .bar a:focus-visible,#sound:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media (hover:hover){.skins a:not([aria-current]):hover{background:rgb(255 255 255 / .1)}#sound:hover{background:rgb(38 58 79 / .42)}}
+</style>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <main class="stage" id="stage" data-motion="full">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <button id="trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-describedby="status">Mail</button>
+    <p id="status" role="status">Drag from the button to a tool. Keep going to see its actions.</p>
+  </main>
+  <nav class="bar skins" aria-label="Versions"><a href="index.html">Soft</a><a href="glass.html" aria-current="page">Glass</a></nav>
+  <button class="bar" id="sound" type="button" aria-label="Sound" aria-pressed="true"><span>Tap for sound</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="cone" d="M4.6 9.4h2.6L11 6.1c.6-.5 1.5-.1 1.5.7v10.4c0 .8-.9 1.2-1.5.7l-3.8-3.3H4.6c-.6 0-1.1-.5-1.1-1.1v-3c0-.6.5-1.1 1.1-1.1z"/><path class="wave" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.7 7.7 0 0 1 0 10.8"/><path class="cross" d="m16 9.7 4.6 4.6m0-4.6L16 14.3"/></svg></button>
+<script src="glass.js"></script>
+<script src="sound.js"></script>
+<script src="wheel.js"></script>
+</body>
+</html>
